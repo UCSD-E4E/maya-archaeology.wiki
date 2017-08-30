@@ -70,7 +70,7 @@ There are separate Kinect ROS launch files for the Kinect v1 and v2 (i.e. `~/wor
 
 ### Portability/lighting (Ghostbusters backpack)
 
-Students from Spring 2017 CSE 145/245 made a backpack setup to make it easier to bring and use our equipment in the field.  Prior to this,  scanning the tunnels of the Maya temple required holding a laptop in one hand and holding a Kinect camera in the other, which was cumbersome.  The backpack setup allowed us to run SLAM algorithms from a laptop in the backpack; a tablet was remotely connected to the laptop for the user to hold in order to access the laptop.  This tablet was attached to a rig that included an LED panel for lighting.
+Students from Spring 2017 CSE 145/237D made a backpack setup to make it easier to bring and use our equipment in the field.  Prior to this,  scanning the tunnels of the Maya temple required holding a laptop in one hand and holding a Kinect camera in the other, which was cumbersome.  The backpack setup allowed us to run SLAM algorithms from a laptop in the backpack; a tablet was remotely connected to the laptop for the user to hold in order to access the laptop.  This tablet was attached to a rig that included an LED panel for lighting.
 
 Lighting for SLAM/SfM is important for the quality of the outputted model.  Hard shadows can be mistakened for features, and the range of the light limits how much the camera can pick up, so ideally we want our lighting to have as far of a range as possible, eliminating/softening as many shadows as possible, but still be low-powered and portable.
 
