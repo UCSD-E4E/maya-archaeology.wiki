@@ -4,7 +4,7 @@ Our goal is to develop a portable and accessible system for archaeologists to do
 
 Refer to the [Engineers for Exploration website](http://e4e.ucsd.edu/maya-archaeology) for more general info about the history of the project.
 
-## Goals
+# Goals
 Ideally our proposed system would be:
 1. Accurate
  - The 3d models we generate will be used for documentation.  Currently we are testing the accuracy of our data collection methods (refer to Summer 2017 work).
@@ -26,15 +26,15 @@ Ideally our proposed system would be:
 
 The systems that we are using currently give us point clouds (set of 3d points), but eventually we will want to generate meshes from these (connecting these 3d points with faces) so that they can be easily viewed and worked with (especially for 3d printing/VR).
 
-## Past work
+# Past work
 
-### LIDAR
+## LIDAR
 
 In previous years we have used a FARO LIDAR to get point clouds of Maya temples.  This generates a `.ptx` file which may be converted to other point cloud formats with FARO software.  Since these scans tend to give very dense point clouds, it's easier to work with them after downsampling.
 
 In the future, we may explore using a portable LIDAR machine (i.e. Quanergy LIDARs used for aerial surveys for ancient Maya civilization in Guatemala) to scan the tunnels; although this would output sparser models, it might still prove to be superior in accuracy. 
 
-### Structure from Motion (SfM)
+## Structure from Motion (SfM)
 
 SfM takes in a set of still 2d images of a 3d object at different angles, and outputs a 3d computer reconstruction of that object.  This works by finding common features across these images, and based on how they appear in each image, calculating where the features are in 3d space to convert it to a 3d point. 
 
@@ -42,7 +42,7 @@ In past years we have tried to focus on optimizing SfM so that ideally it can ru
 
 More recently, we have been using the commercial software Agisoft for SfM.  You can access Agisoft from the desktop in the SEALab.  SfM still has the drawback of not getting us real-time results, but it can generate meshes, overlay texture from photos onto 3d models, and is faster and cheaper than using LIDAR.
 
-### Google Tango/Simultaneous Localization and Mapping (SLAM)
+## Google Tango/Simultaneous Localization and Mapping (SLAM)
 
 Instead of trying to optimize SfM, we've also tried using Simultaneous Localization and Mapping (SLAM) to generate a 3d computer model.
 
@@ -52,23 +52,23 @@ SLAM is helpful because the map, which can be a 3d computer model, is generated 
 
 In past years we have run the SLAM algorithms Kinfu and InfiniTAM on the Google Tango for scanning.  However for InfiniTAM, integrating motion estimation is not yet stable.
 
-### Cameras
+## Cameras
 
 We have been working with different RGBD cameras (records red, green, blue, and depth) for our SLAM algorithms.  Our ideal camera would be accurate, lightweight, and with a large field of view.  To increase the field of view, it is possible to use different types of lens (i.e. fisheye lens, which is what the Intel Realsense and the Google Tango use), or use multiple synchronized cameras.
 
-#### Intel Realsense
+### Intel Realsense
 
 We have worked with the Intel Realsense R200, SR300, and ZR300 cameras.  These cameras work in RGBD and are lightweight and portable.  Also, the ZR300 has a built-in IMU. However, the video quality of these cameras is not as good as the Microsoft Kinect cameras.  Recently, we tested the SR300 and ZR300 cameras in Guatemala; the data looks noisier than that recorded by the Kinects.
 
 There are corresponding Realsense ROS launch files for the various SLAM algorithms we are testing (i.e. to run RTAB-MAP with the Realsense, use `~/workspace/maya_archaeology/rtabmap/rtabmap_realsense.launch`).  Be sure to toggle the SR300 parameter as necessary.
 
-#### Microsoft Kinect
+### Microsoft Kinect
 
 We also are working with the Microsoft Kinect v1 and v2 cameras.  These do not have built in IMUs and are bulkier than the Intel Realsense cameras, but they have better video quality.
 
 There are separate Kinect ROS launch files for the Kinect v1 and v2 (i.e. `~/workspace/maya_archaeology/rtabmap/rtabmap_kinectv1.launch` and `~/workspace/maya_archaeology/rtabmap/rtabmap_kinectv2.launch`). Kinect v1 is handled with [freenect_stack](http://wiki.ros.org/freenect_stack) and Kinect v2 is handled with [libfreenect2](https://github.com/OpenKinect/libfreenect2).
 
-### Portability/lighting (Ghostbusters backpack)
+## Portability/lighting (Ghostbusters backpack)
 
 Students from Spring 2017 CSE 145/237D made a backpack setup to make it easier to bring and use our equipment in the field.  Prior to this,  scanning the tunnels of the Maya temple required holding a laptop in one hand and holding a Kinect camera in the other, which was cumbersome.  The backpack setup allowed us to run SLAM algorithms from a laptop in the backpack; a tablet was remotely connected to the laptop for the user to hold in order to access the laptop.  This tablet was attached to a rig that included an LED panel for lighting.
 
@@ -79,14 +79,14 @@ A [quick Google search on rendering light](https://blender.stackexchange.com/que
  - Multiple lights
  - Environment lighting
 
-## Exhibitions
+# Exhibitions
 As these Maya temple excavations are fragile and not regularly open to the public, these computer generated models are valuable in sharing this part of history with others.  Here are some ways these models can be used.
 
-### VR
+## VR
 These models can be the setting of an interactive virtual reality experience where people can explore the excavations.  This may be demonstrated in museums and schools so that people can learn more about the ancient Maya, and get a peek of what goes on in archaeological fieldwork.  We are looking into ways to nicely downsample and mesh our tunnel point cloud models so that a virtual reality environment can handle them without crashing.
 
-### 3D Printing
+## 3D Printing
 Parts of the Maya temples, such as the carved masks on the walls of the temple, can be recreated and displayed in museums as 3D printed figures.  We have been able to print a mask from an SfM model so far, but we are still trying to figure out the best way to print other models.  A possibility is that in order to print a life-size mask, we would have to break up the mask into smaller pieces, and fit them together.  In this way, we could also offer others the chance to contribute to the preserving history through crowdsourced projects to recreate these masks for museums as well.  The difficulty in doing this. however, is finding the best way to separate the pieces so that they can fit together seamlessly.
 
-### Meshing
+## Meshing
 Another difficulty we have is that the models that we generate from the field cannot be directly used in VR or 3D printing, since they are point clouds (sets of points in 3D space).  The models must be cleaned up (removing outlier points) and converted to meshes first (generating faces between the points).  Currently we are trying to find a good meshing algorithm for the models and/or best techniques in creating these meshes (i.e. how to best cut point clouds to help with meshing).
