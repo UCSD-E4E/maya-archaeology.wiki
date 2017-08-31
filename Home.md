@@ -79,8 +79,14 @@ A [quick Google search on rendering light](https://blender.stackexchange.com/que
  - Multiple lights
  - Environment lighting
 
-### 3D Printing
-// TODO
+### Exhibitions
+As these Maya temple excavations are fragile and not regularly open to the public, these computer generated models are valuable in sharing this part of history with others.  Here are some ways these models can be used.
 
-### Meshing/VR
-// TODO
+### VR
+These models can be the setting of an interactive virtual reality experience where people can explore the excavations.  This may be demonstrated in museums and schools so that people can learn more about the ancient Maya, and get a peek of what goes on in archaeological fieldwork.  We are looking into ways to nicely downsample and mesh our tunnel point cloud models so that a virtual reality environment can handle them without crashing.
+
+### 3D Printing
+Parts of the Maya temples, such as the carved masks on the walls of the temple, can be recreated and displayed in museums as 3D printed figures.  We have been able to print a mask from an SfM model so far, but we are still trying to figure out the best way to print other models.  A possibility is that in order to print a life-size mask, we would have to break up the mask into smaller pieces, and fit them together.  In this way, we could also offer others the chance to contribute to the preserving history through crowdsourced projects to recreate these masks for museums as well.  The difficulty in doing this. however, is finding the best way to separate the pieces so that they can fit together seamlessly.
+
+### Meshing
+Another difficulty we have is that the models that we generate from the field cannot be directly used in VR or 3D printing, since they are point clouds (sets of points in 3D space).  The models must be cleaned up (removing outlier points) and converted to meshes first (generating faces between the points).  Currently we are trying to find a good meshing algorithm for the models and/or best techniques in creating these meshes (i.e. how to best cut point clouds to help with meshing).
