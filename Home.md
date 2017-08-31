@@ -79,7 +79,7 @@ A [quick Google search on rendering light](https://blender.stackexchange.com/que
  - Multiple lights
  - Environment lighting
 
-### Exhibitions
+## Exhibitions
 As these Maya temple excavations are fragile and not regularly open to the public, these computer generated models are valuable in sharing this part of history with others.  Here are some ways these models can be used.
 
 ### VR
